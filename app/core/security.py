@@ -14,6 +14,7 @@ def create_access_token(subject: str, expires_delta_minutes: Optional[int] = Non
     return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
 
 
+
 def decode_access_token(token: str) -> Optional[str]:
     try:
         payload = jwt.decode(
