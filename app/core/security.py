@@ -8,6 +8,7 @@ def create_access_token(subject: str, expires_delta_minutes: Optional[int] = Non
     expire_at = datetime.now(timezone.utc) + timedelta(minutes=expire_minutes)
     payload = {
         "sub": subject,
+        
         "exp": expire_at,
     }
     return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
